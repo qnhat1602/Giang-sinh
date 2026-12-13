@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Giáng Sinh Lãng Mạn &amp; Quây Quần ✨</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap');
@@ -125,23 +125,23 @@
 
     .controls-bar {
       position: fixed;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       z-index: 500;
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: flex-end;
-      max-width: calc(100% - 24px);
+      max-width: calc(100% - 20px);
     }
 
     .ctrl-btn {
-      background: rgba(10, 18, 36, 0.86);
+      background: rgba(10, 18, 36, 0.9);
       color: #f8fafc;
       border: 1px solid rgba(255, 209, 102, 0.55);
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 11.5px;
+      padding: 6px 11px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
@@ -162,7 +162,7 @@
 
     .romantic-overlay {
       position: fixed;
-      top: clamp(48px, 7.5vh, 68px);
+      top: clamp(54px, 8.5vh, 72px);
       left: 50%;
       transform: translate(-50%, 14px) scale(0.97);
       text-align: center;
@@ -183,7 +183,7 @@
 
     .romantic-overlay h2 {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(32px, 7.5vw, 58px);
+      font-size: clamp(30px, 7.2vw, 56px);
       color: #ffd166;
       text-shadow: 0 0 18px rgba(255, 209, 102, 0.82), 0 0 32px rgba(230, 57, 70, 0.45);
       margin-bottom: 3px;
@@ -191,28 +191,28 @@
     }
 
     .romantic-overlay p {
-      font-size: clamp(11px, 2.5vw, 14.5px);
+      font-size: clamp(10.5px, 2.5vw, 14px);
       color: #f1f5f9;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       line-height: 1.45;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
     #toast-bubble {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 600;
       background: rgba(10, 18, 36, 0.94);
       border: 1px solid rgba(255, 209, 102, 0.72);
       color: #fff8e7;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 16px;
-      font-size: clamp(12px, 3vw, 14px);
+      font-size: clamp(11.5px, 3vw, 13px);
       max-width: min(92vw, 540px);
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.45;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -223,16 +223,305 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* --- MÀN HÌNH CHIẾU LỜI CHÚC KHI MỞ HỘP QUÀ --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(2, 6, 17, 0.8);
+      backdrop-filter: blur(7px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .gift-stage-card {
+      position: relative;
+      width: min(520px, 95vw);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.18), transparent 60%),
+        linear-gradient(160deg, #16294a 0%, #091326 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.65);
+      border-radius: 26px;
+      padding: clamp(22px, 5vw, 34px) clamp(18px, 4.5vw, 30px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 209, 102, 0.16);
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .gift-stage-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .gift-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      margin-bottom: 12px;
+    }
+
+    .gift-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(34px, 8vw, 48px);
+      color: #fff;
+      text-shadow: 0 0 18px rgba(255, 209, 102, 0.55);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .gift-message-box {
+      background: rgba(3, 7, 18, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px 16px;
+      font-size: clamp(14px, 3.6vw, 16.5px);
+      line-height: 1.75;
+      color: #fff8eb;
+      white-space: pre-line;
+      text-align: left;
+      max-height: 46vh;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .modal-close-btn {
+      background: linear-gradient(135deg, #e63946, #b5179e);
+      color: #fff;
+      border: 1.5px solid rgba(255, 209, 102, 0.6);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* --- MÀN HÌNH XEM ẢNH PHÓNG TO --- */
+    .photo-stage-card {
+      position: relative;
+      width: min(680px, 95vw);
+      background: linear-gradient(160deg, #13233e 0%, #060d1b 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.65);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+
+    .photo-preview-frame {
+      width: 100%;
+      max-height: 55vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(2, 6, 17, 0.7);
+      margin-bottom: 12px;
+    }
+
+    .photo-preview-frame img {
+      max-width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-meta {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #ffd166;
+    }
+
+    .photo-caption-text {
+      font-size: clamp(13px, 3.4vw, 15px);
+      color: #f8fafc;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .photo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sec-btn {
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* --- MÀN HÌNH QUẢN LÝ ẢNH & LỜI CHÚC / XUẤT FILE GỬI ĐI --- */
+    .manager-card {
+      width: min(650px, 95vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #13233e 0%, #060d1b 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.65);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .manager-card h3 {
+      font-size: 17px;
+      color: #ffd166;
+      margin-bottom: 6px;
+    }
+
+    .manager-card p.sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(2, 6, 17, 0.55);
+      border: 1px dashed rgba(255, 209, 102, 0.55);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .upload-box input[type="text"],
+    .gift-edit-item input,
+    .gift-edit-item textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .gift-edit-item textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .gift-edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .gift-edit-item {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gift-edit-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffd166;
+    }
+
+    .photo-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .photo-thumb-item {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .photo-thumb-item img {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .photo-thumb-item .shape-tag {
+      font-size: 10.5px;
+      color: #ffd166;
+      font-weight: 600;
+    }
+
+    .photo-thumb-item .cap-mini {
+      font-size: 11px;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    .del-photo-btn {
+      align-self: flex-end;
+      background: rgba(230, 57, 70, 0.22);
+      color: #fecdd3;
+      border: 1px solid rgba(230, 57, 70, 0.5);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+
+    .manager-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
 
   <!-- MÀN HÌNH CHỜ -->
   <div id="intro-screen">
-    <div class="intro-subtitle">✨ Đêm Giáng Sinh Ấm Áp ✨</div>
+    <div class="intro-subtitle">✨ Giáng Sinh Dành Riêng Cho Bạn Gái ✨</div>
     <h1 class="intro-title">Merry Christmas</h1>
     <p class="intro-msg">
-      Giữa mùa đông se lạnh, có một bầu trời sao, tuyết rơi dịu dàng, cây thông lấp lánh và những lời chúc ấm áp đang chờ bạn mở ra...
+      Có những hộp quà chứa lời chúc viết riêng cho em và những khung ảnh kỷ niệm đang xoay bay quanh cây thông... Chạm để mở món quà đêm nay nhé ❤️
     </p>
     <button id="open-btn" class="btn-primary" type="button">Mở Món Quà Giáng Sinh 🎁</button>
   </div>
@@ -240,33 +529,213 @@
   <!-- CẢNH CHÍNH -->
   <div id="main-scene">
     <div class="controls-bar">
-      <button id="wish-btn" class="ctrl-btn" type="button">💌 Lời chúc mới</button>
+      <button id="open-photo-manager-btn" class="ctrl-btn" type="button">🖼 Kho ảnh</button>
+      <button id="open-gift-editor-btn" class="ctrl-btn" type="button">✉ Lời chúc</button>
+      <button id="export-html-btn" class="ctrl-btn" type="button">💾 Xuất bản gửi đi</button>
+      <button id="motion-mode-btn" class="ctrl-btn" type="button">🌀 Bay quanh cây</button>
       <button id="toggle-music-btn" class="ctrl-btn" type="button">🔇 Bật nhạc</button>
       <button id="next-song-btn" class="ctrl-btn" type="button">🎵 Đổi bài</button>
-      <button id="reopen-intro-btn" class="ctrl-btn" type="button">✉ Lời mở đầu</button>
+      <button id="reopen-intro-btn" class="ctrl-btn" type="button">🏠 Mở đầu</button>
     </div>
 
     <div class="romantic-overlay" id="romantic-text">
-      <h2>Giáng Sinh An Lành &amp; Ấm Áp</h2>
-      <p>Chạm vào từng người, hộp quà hoặc bấm "Lời chúc mới" để đọc những lời nhắn dịu dàng ❤️</p>
+      <h2>Giáng Sinh Ấm Áp Của Chúng Mình</h2>
+      <p>Chạm hộp quà mở màn hình lời chúc — chạm ảnh đang bay để xem ảnh ❤️</p>
     </div>
 
     <canvas id="christmasCanvas"></canvas>
     <div id="toast-bubble"></div>
   </div>
 
+  <!-- MÀN HÌNH CHIẾU LỜI CHÚC TRONG HỘP QUÀ -->
+  <div id="gift-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="gift-stage-card">
+      <div id="gift-badge" class="gift-badge">🎁 Hộp Quà #1</div>
+      <h3 id="gift-heading" class="gift-title">Gửi Người Thương</h3>
+      <div id="gift-message-content" class="gift-message-box"></div>
+      <button id="close-gift-modal-btn" class="modal-close-btn" type="button">Đóng hộp quà ✨</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH CHỈNH SỬA LỜI CHÚC (GIỮ NGUYÊN VĂN KHI LƯU) -->
+  <div id="gift-editor-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="manager-card">
+      <h3>Chỉnh Sửa Lời Chúc Trong Các Hộp Quà</h3>
+      <p class="sub">
+        Nội dung bạn nhập sẽ được giữ nguyên dấu câu và xuống dòng khi mở hộp quà. Lưu xong, bấm <b>"💾 Xuất bản gửi đi"</b> để tải file HTML đã nhúng sẵn lời chúc và ảnh gửi cho bạn gái.
+      </p>
+      <div id="gift-edit-list" class="gift-edit-list"></div>
+      <div class="manager-footer">
+        <button id="save-gifts-btn" class="modal-close-btn" type="button">Lưu lời chúc</button>
+        <button id="close-gift-editor-btn" class="sec-btn" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH XEM ẢNH CHI TIẾT -->
+  <div id="photo-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="photo-stage-card">
+      <div class="photo-meta">
+        <span id="photo-shape-label">Khung: Hình tròn</span>
+        <span id="photo-index-label">Ảnh 1 / 1</span>
+      </div>
+      <div class="photo-preview-frame">
+        <img id="photo-modal-img" src="" alt="Ảnh kỷ niệm" />
+      </div>
+      <div id="photo-modal-caption" class="photo-caption-text"></div>
+      <div class="photo-actions">
+        <button id="prev-photo-btn" class="sec-btn" type="button">◀ Ảnh trước</button>
+        <button id="next-photo-btn" class="sec-btn" type="button">Ảnh sau ▶</button>
+        <button id="close-photo-modal-btn" class="modal-close-btn" type="button">Đóng ảnh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH NHẬP & LƯU ẢNH -->
+  <div id="photo-manager-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="manager-card">
+      <h3>Kho Ảnh Kỷ Niệm</h3>
+      <p class="sub">
+        Ảnh tải lên được lưu trong trình duyệt hiện tại và có thể nhúng trực tiếp vào file HTML khi bấm <b>"💾 Xuất bản gửi đi"</b> để khi gửi sang điện thoại của bạn gái vẫn hiển thị đầy đủ.
+      </p>
+
+      <div class="upload-box">
+        <input id="photo-file-input" type="file" accept="image/*" multiple />
+        <input id="photo-caption-input" type="text" placeholder="Chú thích cho ảnh mới (tùy chọn)..." />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="save-photos-btn" class="modal-close-btn" type="button" style="padding:9px 20px; font-size:13px;">Lưu ảnh vào cảnh</button>
+        </div>
+      </div>
+
+      <div id="photo-list-grid" class="photo-list-grid"></div>
+
+      <div class="manager-footer">
+        <button id="export-from-manager-btn" class="modal-close-btn" type="button" style="padding:9px 18px; font-size:13px;">💾 Xuất bản gửi đi</button>
+        <button id="close-manager-btn" class="sec-btn" type="button">Xong</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      /* =========================================================================
+         1. DỮ LIỆU GỬI KÈM TRONG FILE (GIỮ NGUYÊN KHI GỬI FILE ĐI ĐIỆN THOẠI)
+         ========================================================================= */
+      const DEFAULT_GIFTS = [
+        {
+          id: 'gift-1',
+          boxName: 'Hộp Quà Đỏ',
+          title: 'Lời Chúc #1',
+          message: 'Giáng sinh an lành nhé em. Cảm ơn em vì đã luôn ở bên, mang đến cho anh thật nhiều niềm vui và sự dịu dàng trong năm qua.'
+        },
+        {
+          id: 'gift-2',
+          boxName: 'Hộp Quà Xanh',
+          title: 'Lời Chúc #2',
+          message: 'Chúc em mùa đông này luôn ấm áp, ăn ngon, ngủ đủ giấc và giữ mãi nụ cười rạng rỡ trên môi nhé.'
+        },
+        {
+          id: 'gift-3',
+          boxName: 'Hộp Quà Ngọc',
+          title: 'Lời Chúc #3',
+          message: 'Dù bận rộn đến đâu, anh vẫn luôn mong những điều tốt đẹp và bình yên nhất sẽ đến với em trong đêm Noel này.'
+        },
+        {
+          id: 'gift-4',
+          boxName: 'Hộp Quà Cam',
+          title: 'Lời Chúc #4',
+          message: 'Chúc mọi điều ước của em dưới bầu trời sao đêm nay đều trở thành hiện thực. Thương em thật nhiều!'
+        },
+        {
+          id: 'gift-5',
+          boxName: 'Hộp Quà Tím',
+          title: 'Lời Chúc #5',
+          message: 'Mong rằng mùa Giáng sinh này và nhiều mùa Giáng sinh sau nữa, chúng mình vẫn cùng nhau đi qua thật nhiều kỷ niệm đẹp.'
+        }
+      ];
+
+      /* Khi bấm "Xuất bản gửi đi", ảnh sẽ được ghi thẳng vào mảng dưới đây */
+      const EMBEDDED_PHOTOS = [];
+
+      const GIFTS_STORAGE_KEY = 'XMAS_GIRLFRIEND_GIFTS_V1';
+      const FRAME_SHAPES = ['square', 'circle', 'triangle', 'star'];
+      const SHAPE_LABELS = {
+        square: 'Hình vuông',
+        circle: 'Hình tròn',
+        triangle: 'Hình tam giác',
+        star: 'Hình ngôi sao'
+      };
+
+      function loadGiftsState() {
+        try {
+          const raw = localStorage.getItem(GIFTS_STORAGE_KEY);
+          if (!raw) return DEFAULT_GIFTS.map(g => ({ ...g }));
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_GIFTS.map(g => ({ ...g }));
+          return DEFAULT_GIFTS.map((def, idx) => ({
+            id: def.id,
+            boxName: def.boxName,
+            title: (parsed[idx] && typeof parsed[idx].title === 'string') ? parsed[idx].title : def.title,
+            message: (parsed[idx] && typeof parsed[idx].message === 'string') ? parsed[idx].message : def.message
+          }));
+        } catch (e) {
+          return DEFAULT_GIFTS.map(g => ({ ...g }));
+        }
+      }
+
+      function saveGiftsState(list) {
+        try {
+          localStorage.setItem(GIFTS_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let GIRLFRIEND_GIFTS = loadGiftsState();
+
       const introScreen = document.getElementById('intro-screen');
       const openBtn = document.getElementById('open-btn');
-      const wishBtn = document.getElementById('wish-btn');
       const reopenIntroBtn = document.getElementById('reopen-intro-btn');
       const toggleMusicBtn = document.getElementById('toggle-music-btn');
       const nextSongBtn = document.getElementById('next-song-btn');
+      const motionModeBtn = document.getElementById('motion-mode-btn');
+      const openPhotoManagerBtn = document.getElementById('open-photo-manager-btn');
+      const openGiftEditorBtn = document.getElementById('open-gift-editor-btn');
+      const exportHtmlBtn = document.getElementById('export-html-btn');
+      const exportFromManagerBtn = document.getElementById('export-from-manager-btn');
       const romanticText = document.getElementById('romantic-text');
       const toastBubble = document.getElementById('toast-bubble');
       const canvas = document.getElementById('christmasCanvas');
       const ctx = canvas.getContext('2d');
+
+      /* Modal Hộp Quà */
+      const giftModal = document.getElementById('gift-modal');
+      const giftBadge = document.getElementById('gift-badge');
+      const giftHeading = document.getElementById('gift-heading');
+      const giftMessageContent = document.getElementById('gift-message-content');
+      const closeGiftModalBtn = document.getElementById('close-gift-modal-btn');
+
+      /* Modal Sửa Lời Chúc */
+      const giftEditorModal = document.getElementById('gift-editor-modal');
+      const giftEditList = document.getElementById('gift-edit-list');
+      const saveGiftsBtn = document.getElementById('save-gifts-btn');
+      const closeGiftEditorBtn = document.getElementById('close-gift-editor-btn');
+
+      /* Modal Xem Ảnh */
+      const photoModal = document.getElementById('photo-modal');
+      const photoShapeLabel = document.getElementById('photo-shape-label');
+      const photoIndexLabel = document.getElementById('photo-index-label');
+      const photoModalImg = document.getElementById('photo-modal-img');
+      const photoModalCaption = document.getElementById('photo-modal-caption');
+      const prevPhotoBtn = document.getElementById('prev-photo-btn');
+      const nextPhotoBtn = document.getElementById('next-photo-btn');
+      const closePhotoModalBtn = document.getElementById('close-photo-modal-btn');
+
+      /* Modal Quản Lý Ảnh */
+      const photoManagerModal = document.getElementById('photo-manager-modal');
+      const photoFileInput = document.getElementById('photo-file-input');
+      const photoCaptionInput = document.getElementById('photo-caption-input');
+      const savePhotosBtn = document.getElementById('save-photos-btn');
+      const photoListGrid = document.getElementById('photo-list-grid');
+      const closeManagerBtn = document.getElementById('close-manager-btn');
 
       function drawRoundedRect(x, y, w, h, r) {
         const radius = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
@@ -288,7 +757,9 @@
       let transitionTimer = null;
       let transitionAlpha = 0;
       let toastTimer = null;
-      let wishCursor = 0;
+
+      /* 'orbit' = chạy quay cây thông | 'fall' = rơi từ trên xuống */
+      let photoMotionMode = 'orbit';
 
       let stars = [];
       let snowflakes = [];
@@ -299,6 +770,10 @@
       let burstSparks = [];
       let people = [];
       let giftHitboxes = [];
+
+      let savedPhotos = [];
+      let floatingPhotos = [];
+      let activePhotoModalIndex = 0;
 
       const sleighGroup = {
         x: -380,
@@ -311,30 +786,6 @@
         { icon: '★', color: '#4cc9f0' },
         { icon: '❄', color: '#e0f2fe' },
         { icon: '!', color: '#ff9f1c' }
-      ];
-
-      // 20 lời chúc Giáng sinh lãng mạn, ấm áp và bình yên
-      const WISHES = [
-        'Giáng sinh này, chỉ cần thấy bạn bình yên và mỉm cười là mùa đông đã đủ ấm áp.',
-        'Chúc bạn một mùa Giáng sinh thật dịu dàng, mọi âu lo đều tan theo từng bông tuyết nhẹ.',
-        'Cảm ơn vì đã xuất hiện và làm những ngày thường trở nên rực rỡ hơn bao giờ hết.',
-        'Mong rằng ánh đèn lấp lánh đêm nay sẽ mang đến cho bạn thật nhiều tin vui và niềm tin.',
-        'Chúc bạn luôn được yêu thương trọn vẹn, ấm áp từ những điều nhỏ bé nhất quanh mình.',
-        'Dù ngoài kia gió đông se lạnh, mong trái tim bạn lúc nào cũng rộn ràng một niềm vui.',
-        'Chúc mùa Giáng sinh này mang lại cho bạn những cái ôm thật chặt và những cuộc trò chuyện thật lâu.',
-        'Mong mọi điều ước bạn thầm gửi dưới bầu trời sao đêm nay đều nhẹ nhàng hóa thành hiện thực.',
-        'Chúc bạn một đêm Giáng sinh an lành, ngủ ngon giữa không gian ngập tràn hương vị mùa đông.',
-        'Có thêm một mùa đông nữa trôi qua, mong rằng nụ cười của bạn vẫn luôn rạng rỡ như thế.',
-        'Chúc những dự định sắp tới của bạn đều thuận lợi và mở ra thật nhiều khởi đầu đẹp.',
-        'Gửi bạn một chút nắng ấm giữa trời đông, một tách cacao nóng và thật nhiều bình yên.',
-        'Chúc bạn và những người thân yêu luôn khỏe mạnh, quây quần và sum vầy bên nhau.',
-        'Mỗi bông tuyết rơi xuống như một lời nhắc rằng bạn xứng đáng nhận được thật nhiều điều tốt đẹp.',
-        'Chúc bạn giữ mãi sự lạc quan, dịu dàng và ánh mắt lấp lánh mỗi khi mùa lễ hội về.',
-        'Nếu mùa đông có những ngày lạnh giá, thì nụ cười của bạn chính là tia sáng sưởi ấm tất cả.',
-        'Chúc bạn một Giáng sinh trọn vẹn yêu thương, ít muộn phiền và nhiều khoảnh khắc đáng nhớ.',
-        'Mong rằng những điều dịu dàng nhất sẽ luôn tìm thấy đường đến với bạn trong mùa đông này.',
-        'Chúc bạn có một đêm Noel thật nhiều tiếng cười, nhạc hay và những kỷ niệm khó quên.',
-        'Chúc mùa Giáng sinh an lành — mong rằng năm mới đang tới sẽ mang theo thật nhiều điều ngọt ngào.'
       ];
 
       const CHARACTER_PALETTES = [
@@ -417,6 +868,363 @@
       let noteIndex = 0;
       let noteTimer = null;
 
+      /* =========================================================================
+         2. LƯU TRỮ ẢNH (INDEXEDDB + ẢNH NHÚNG SẴN TRONG FILE)
+         ========================================================================= */
+      function openPhotoDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open('ChristmasGirlfriendPhotosDB', 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('photos')) {
+              db.createObjectStore('photos', { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function loadDbPhotosOnly() {
+        try {
+          const db = await openPhotoDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction('photos', 'readonly');
+            const store = tx.objectStore('photos');
+            const req = store.getAll();
+            req.onsuccess = () => {
+              const list = (req.result || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              resolve(list);
+            };
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function mergeAllPhotos() {
+        const dbList = await loadDbPhotosOnly();
+        const embeddedList = Array.isArray(EMBEDDED_PHOTOS) ? EMBEDDED_PHOTOS : [];
+        const map = new Map();
+        embeddedList.forEach(item => {
+          if (item && item.id && item.dataUrl) map.set(item.id, item);
+        });
+        dbList.forEach(item => {
+          if (item && item.id && item.dataUrl) map.set(item.id, item);
+        });
+        return Array.from(map.values());
+      }
+
+      async function savePhotoRecordToDB(record) {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction('photos', 'readwrite');
+          tx.objectStore('photos').put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function deletePhotoRecordFromDB(id) {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction('photos', 'readwrite');
+          tx.objectStore('photos').delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function readFileAsCompressedDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 760;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const off = document.createElement('canvas');
+              off.width = w;
+              off.height = h;
+              const octx = off.getContext('2d');
+              octx.drawImage(img, 0, 0, w, h);
+              resolve(off.toDataURL('image/jpeg', 0.8));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function rebuildFloatingPhotos() {
+        const { topY, treeHeight } = getTreeMetrics();
+        floatingPhotos = savedPhotos.map((item, idx) => {
+          const img = new Image();
+          img.src = item.dataUrl;
+          const shape = item.shape || FRAME_SHAPES[idx % FRAME_SHAPES.length];
+          const count = Math.max(1, savedPhotos.length);
+          const orbitAngle = (Math.PI * 2 * idx) / count;
+          const orbitRadiusY = topY + treeHeight * (0.28 + ((idx % 3) * 0.22));
+          const fallX = width * (0.14 + ((idx * 0.23) % 0.72));
+          const fallY = topY - 40 - ((idx * 130) % Math.max(180, height * 0.5));
+
+          return {
+            photoIndex: idx,
+            id: item.id,
+            img,
+            shape,
+            orbitAngle,
+            orbitRadiusY,
+            orbitSpeed: (0.0085 + (idx % 3) * 0.0022) * (idx % 2 === 0 ? 1 : -1),
+            fallX,
+            fallY,
+            fallSpeed: (0.65 + (idx % 4) * 0.16) * Math.max(0.75, layoutScale),
+            swayPhase: idx * 1.3,
+            size: Math.max(46, 60 * layoutScale),
+            hitRect: null
+          };
+        });
+      }
+
+      function renderPhotoManagerList() {
+        photoListGrid.innerHTML = '';
+        if (savedPhotos.length === 0) {
+          photoListGrid.innerHTML = '<div style="font-size:12.5px; color:#94a3b8; grid-column: 1 / -1;">Chưa có ảnh nào. Hãy chọn ảnh ở trên để thả vào cảnh.</div>';
+          return;
+        }
+
+        savedPhotos.forEach((p, idx) => {
+          const card = document.createElement('div');
+          card.className = 'photo-thumb-item';
+
+          const im = document.createElement('img');
+          im.src = p.dataUrl;
+          im.alt = p.caption || `Ảnh ${idx + 1}`;
+
+          const shapeSpan = document.createElement('div');
+          shapeSpan.className = 'shape-tag';
+          shapeSpan.textContent = `Khung: ${SHAPE_LABELS[p.shape] || 'Hình vuông'}`;
+
+          const capDiv = document.createElement('div');
+          capDiv.className = 'cap-mini';
+          capDiv.textContent = p.caption || `Kỷ niệm #${idx + 1}`;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'del-photo-btn';
+          delBtn.textContent = 'Xóa';
+          delBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            await deletePhotoRecordFromDB(p.id);
+            savedPhotos = await mergeAllPhotos();
+            rebuildFloatingPhotos();
+            renderPhotoManagerList();
+            showToast('Đã xóa ảnh khỏi kho');
+          });
+
+          card.appendChild(im);
+          card.appendChild(shapeSpan);
+          card.appendChild(capDiv);
+          card.appendChild(delBtn);
+          photoListGrid.appendChild(card);
+        });
+      }
+
+      /* =========================================================================
+         3. XUẤT BẢN FILE HTML ĐÃ NHÚNG SẴN ẢNH + LỜI CHÚC ĐỂ GỬI ĐI
+         ========================================================================= */
+      function exportBundledHtmlFile() {
+        try {
+          const safeGiftsJson = JSON.stringify(GIRLFRIEND_GIFTS, null, 2).replace(/<\/script>/gi, '<\\/script>');
+          const safePhotosJson = JSON.stringify(savedPhotos).replace(/<\/script>/gi, '<\\/script>');
+
+          let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          fullHtml = fullHtml.replace(
+            /const DEFAULT_GIFTS = \[[\s\S]*?\];/,
+            'const DEFAULT_GIFTS = ' + safeGiftsJson + ';'
+          );
+          fullHtml = fullHtml.replace(
+            /const EMBEDDED_PHOTOS = \[[\s\S]*?\];/,
+            'const EMBEDDED_PHOTOS = ' + safePhotosJson + ';'
+          );
+
+          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'qua-giang-sinh-gui-em.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          showToast('Đã tải file qua-giang-sinh-gui-em.html kèm đủ lời chúc & ảnh!');
+        } catch (err) {
+          showToast('Không thể xuất file trên trình duyệt này');
+        }
+      }
+
+      /* =========================================================================
+         4. MÀN HÌNH CHIẾU LỜI CHÚC, SỬA LỜI CHÚC & XEM ẢNH
+         ========================================================================= */
+      function openGiftProjection(gift) {
+        giftBadge.textContent = `🎁 ${gift.boxName}`;
+        giftHeading.textContent = gift.title;
+        giftMessageContent.textContent = gift.message;
+        giftModal.classList.add('open');
+      }
+
+      function closeGiftProjection() {
+        giftModal.classList.remove('open');
+      }
+
+      function openGiftEditor() {
+        giftEditList.innerHTML = '';
+        GIRLFRIEND_GIFTS.forEach((g, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'gift-edit-item';
+
+          const lbl = document.createElement('div');
+          lbl.className = 'gift-edit-label';
+          lbl.textContent = `${g.boxName} (#${idx + 1})`;
+
+          const titleInp = document.createElement('input');
+          titleInp.type = 'text';
+          titleInp.value = g.title;
+          titleInp.dataset.giftIdx = String(idx);
+          titleInp.dataset.field = 'title';
+          titleInp.placeholder = 'Tiêu đề lời chúc...';
+
+          const msgArea = document.createElement('textarea');
+          msgArea.value = g.message;
+          msgArea.dataset.giftIdx = String(idx);
+          msgArea.dataset.field = 'message';
+          msgArea.placeholder = 'Viết lời chúc gửi bạn gái...';
+
+          wrap.appendChild(lbl);
+          wrap.appendChild(titleInp);
+          wrap.appendChild(msgArea);
+          giftEditList.appendChild(wrap);
+        });
+        giftEditorModal.classList.add('open');
+      }
+
+      function closeGiftEditor() {
+        giftEditorModal.classList.remove('open');
+      }
+
+      saveGiftsBtn.addEventListener('click', () => {
+        const inputs = giftEditList.querySelectorAll('[data-gift-idx]');
+        inputs.forEach(el => {
+          const i = Number(el.dataset.giftIdx);
+          const f = el.dataset.field;
+          if (GIRLFRIEND_GIFTS[i] && (f === 'title' || f === 'message')) {
+            GIRLFRIEND_GIFTS[i][f] = el.value;
+          }
+        });
+        saveGiftsState(GIRLFRIEND_GIFTS);
+        closeGiftEditor();
+        showToast('Đã lưu lời chúc — chạm hộp quà để kiểm tra!');
+      });
+
+      function openPhotoViewer(index) {
+        if (savedPhotos.length === 0) return;
+        activePhotoModalIndex = ((index % savedPhotos.length) + savedPhotos.length) % savedPhotos.length;
+        const item = savedPhotos[activePhotoModalIndex];
+        photoModalImg.src = item.dataUrl;
+        photoShapeLabel.textContent = `Khung: ${SHAPE_LABELS[item.shape] || 'Hình vuông'}`;
+        photoIndexLabel.textContent = `Ảnh ${activePhotoModalIndex + 1} / ${savedPhotos.length}`;
+        photoModalCaption.textContent = item.caption || `Ảnh kỷ niệm #${activePhotoModalIndex + 1}`;
+        photoModal.classList.add('open');
+      }
+
+      function closePhotoViewer() {
+        photoModal.classList.remove('open');
+      }
+
+      function openPhotoManager() {
+        renderPhotoManagerList();
+        photoManagerModal.classList.add('open');
+      }
+
+      function closePhotoManager() {
+        photoManagerModal.classList.remove('open');
+      }
+
+      closeGiftModalBtn.addEventListener('click', closeGiftProjection);
+      giftModal.addEventListener('click', (e) => {
+        if (e.target === giftModal) closeGiftProjection();
+      });
+
+      openGiftEditorBtn.addEventListener('click', openGiftEditor);
+      closeGiftEditorBtn.addEventListener('click', closeGiftEditor);
+      giftEditorModal.addEventListener('click', (e) => {
+        if (e.target === giftEditorModal) closeGiftEditor();
+      });
+
+      exportHtmlBtn.addEventListener('click', exportBundledHtmlFile);
+      exportFromManagerBtn.addEventListener('click', exportBundledHtmlFile);
+
+      closePhotoModalBtn.addEventListener('click', closePhotoViewer);
+      prevPhotoBtn.addEventListener('click', () => openPhotoViewer(activePhotoModalIndex - 1));
+      nextPhotoBtn.addEventListener('click', () => openPhotoViewer(activePhotoModalIndex + 1));
+      photoModal.addEventListener('click', (e) => {
+        if (e.target === photoModal) closePhotoViewer();
+      });
+
+      openPhotoManagerBtn.addEventListener('click', openPhotoManager);
+      closeManagerBtn.addEventListener('click', closePhotoManager);
+      photoManagerModal.addEventListener('click', (e) => {
+        if (e.target === photoManagerModal) closePhotoManager();
+      });
+
+      savePhotosBtn.addEventListener('click', async () => {
+        const files = photoFileInput.files ? Array.from(photoFileInput.files) : [];
+        const customCap = (photoCaptionInput.value || '').trim();
+
+        if (files.length === 0) {
+          showToast('Hãy chọn ít nhất 1 bức ảnh trước nhé');
+          return;
+        }
+
+        const startIdx = savedPhotos.length;
+        for (let i = 0; i < files.length; i++) {
+          const dataUrl = await readFileAsCompressedDataUrl(files[i]);
+          const shape = FRAME_SHAPES[(startIdx + i) % FRAME_SHAPES.length];
+          const record = {
+            id: `photo_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+            dataUrl,
+            caption: files.length === 1 && customCap ? customCap : (customCap ? `${customCap} (${i + 1})` : files[i].name.replace(/\.[^.]+$/, '')),
+            shape,
+            createdAt: Date.now() + i
+          };
+          await savePhotoRecordToDB(record);
+        }
+
+        savedPhotos = await mergeAllPhotos();
+        rebuildFloatingPhotos();
+        renderPhotoManagerList();
+        photoFileInput.value = '';
+        photoCaptionInput.value = '';
+        showToast(`Đã lưu ${files.length} ảnh vào cảnh ✨`);
+      });
+
+      /* =========================================================================
+         5. NHẠC, CHUYỂN CẢNH & TƯƠNG TÁC CẢM ỨNG TRÊN ĐIỆN THOẠI / MÁY TÍNH
+         ========================================================================= */
       function showToast(msg) {
         if (!toastBubble) return;
         toastBubble.textContent = msg;
@@ -424,13 +1232,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastBubble.classList.remove('show');
-        }, 3200);
-      }
-
-      function showNextWish(prefix) {
-        const msg = WISHES[wishCursor % WISHES.length];
-        wishCursor += 1;
-        showToast(prefix ? `${prefix}: "${msg}"` : `💌 ${msg}`);
+        }, 3000);
       }
 
       function ensureAudioContext() {
@@ -482,6 +1284,10 @@
         toggleMusicBtn.textContent = isMusicPlaying ? '🔊 Tắt nhạc' : '🔇 Bật nhạc';
         toggleMusicBtn.classList.toggle('active', isMusicPlaying);
         nextSongBtn.textContent = `🎵 ${songTitle}`;
+      }
+
+      function updateMotionButton() {
+        motionModeBtn.textContent = photoMotionMode === 'orbit' ? '🌀 Bay quanh cây' : '❄ Rơi từ trên xuống';
       }
 
       function startMusic() {
@@ -568,10 +1374,10 @@
       bindTap(openBtn, openMainScene);
       bindTap(reopenIntroBtn, reopenIntroScene);
 
-      bindTap(wishBtn, () => {
-        const { cx, topY, treeHeight } = getTreeMetrics();
-        spawnSparkBurstAt(cx, topY + treeHeight * 0.45, 22);
-        showNextWish();
+      bindTap(motionModeBtn, () => {
+        photoMotionMode = photoMotionMode === 'orbit' ? 'fall' : 'orbit';
+        updateMotionButton();
+        showToast(photoMotionMode === 'orbit' ? 'Ảnh đang chạy quanh cây thông' : 'Ảnh đang rơi từ trên xuống');
       });
 
       bindTap(toggleMusicBtn, () => {
@@ -597,6 +1403,7 @@
       });
 
       updateMusicButtons();
+      updateMotionButton();
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -610,7 +1417,7 @@
 
         const minSide = Math.min(width, height);
         layoutScale = isPortrait
-          ? Math.max(0.56, Math.min(0.88, width / 430))
+          ? Math.max(0.58, Math.min(0.88, width / 420))
           : Math.max(0.72, Math.min(1.22, minSide / 620));
 
         initSceneObjects();
@@ -620,10 +1427,45 @@
       window.addEventListener('orientationchange', () => setTimeout(resize, 120));
 
       function handleCanvasTap(clientX, clientY) {
+        if (
+          giftModal.classList.contains('open') ||
+          photoModal.classList.contains('open') ||
+          photoManagerModal.classList.contains('open') ||
+          giftEditorModal.classList.contains('open')
+        ) {
+          return;
+        }
+
         const rect = canvas.getBoundingClientRect();
         const tapX = clientX - rect.left;
         const tapY = clientY - rect.top;
 
+        /* 1. Nhấn vào khung ảnh đang bay để mở màn hình xem ảnh */
+        for (let i = floatingPhotos.length - 1; i >= 0; i--) {
+          const fp = floatingPhotos[i];
+          if (fp.hitRect) {
+            const dx = tapX - fp.hitRect.cx;
+            const dy = tapY - fp.hitRect.cy;
+            const r = fp.hitRect.r + 12;
+            if (dx * dx + dy * dy <= r * r) {
+              openPhotoViewer(fp.photoIndex);
+              return;
+            }
+          }
+        }
+
+        /* 2. Nhấn vào hộp quà để chiếu lời chúc tương ứng */
+        for (let i = 0; i < giftHitboxes.length; i++) {
+          const g = giftHitboxes[i];
+          if (tapX >= g.x - 10 && tapX <= g.x + g.w + 10 && tapY >= g.y - 10 && tapY <= g.y + g.h + 10) {
+            spawnSparkBurstAt(g.x + g.w / 2, g.y + g.h / 2, 22);
+            const giftData = GIRLFRIEND_GIFTS[i % GIRLFRIEND_GIFTS.length];
+            openGiftProjection(giftData);
+            return;
+          }
+        }
+
+        /* 3. Nhấn vào nhân vật để đổi cảm xúc */
         for (let i = people.length - 1; i >= 0; i--) {
           const p = people[i];
           const dx = tapX - p.x;
@@ -633,30 +1475,28 @@
             p.emotionIndex = (p.emotionIndex + 1) % EMOTIONS.length;
             p.jumpBoost = 1;
             p.dir *= -1;
-            spawnSparkBurstAt(p.x, p.y - 24 * p.scale, 16);
-            showNextWish(`Người #${p.id + 1}`);
-            return;
-          }
-        }
-
-        for (let i = 0; i < giftHitboxes.length; i++) {
-          const g = giftHitboxes[i];
-          if (tapX >= g.x - 8 && tapX <= g.x + g.w + 8 && tapY >= g.y - 8 && tapY <= g.y + g.h + 8) {
-            spawnSparkBurstAt(g.x + g.w / 2, g.y + g.h / 2, 20);
-            showNextWish(`Hộp quà ${g.name}`);
+            spawnSparkBurstAt(p.x, p.y - 24 * p.scale, 14);
             return;
           }
         }
       }
 
+      let lastCanvasTapTime = 0;
+      function triggerCanvasTapOnce(clientX, clientY) {
+        const now = Date.now();
+        if (now - lastCanvasTapTime < 220) return;
+        lastCanvasTapTime = now;
+        handleCanvasTap(clientX, clientY);
+      }
+
       canvas.addEventListener('touchstart', (e) => {
         if (e.touches && e.touches[0]) {
-          handleCanvasTap(e.touches[0].clientX, e.touches[0].clientY);
+          triggerCanvasTapOnce(e.touches[0].clientX, e.touches[0].clientY);
         }
       }, { passive: true });
 
       canvas.addEventListener('click', (e) => {
-        handleCanvasTap(e.clientX, e.clientY);
+        triggerCanvasTapOnce(e.clientX, e.clientY);
       });
 
       function getTreeMetrics() {
@@ -678,7 +1518,7 @@
           delta: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? 1 : -1)
         }));
 
-        const flakeCount = isPortrait ? 115 : 185;
+        const flakeCount = isPortrait ? 110 : 175;
         snowflakes = Array.from({ length: flakeCount }, (_, idx) => ({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -693,6 +1533,7 @@
         }));
 
         initTreeAndPeople();
+        rebuildFloatingPhotos();
       }
 
       function initTreeAndPeople() {
@@ -819,6 +1660,105 @@
         });
 
         people.sort((a, b) => a.y - b.y);
+      }
+
+      /* =========================================================================
+         6. VẼ KHUNG ẢNH ĐA HÌNH DẠNG BAY QUANH CÂY THÔNG / RƠI XUỐNG
+         ========================================================================= */
+      function tracePhotoClipPath(shape, cx, cy, r) {
+        ctx.beginPath();
+        if (shape === 'circle') {
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        } else if (shape === 'triangle') {
+          for (let i = 0; i < 3; i++) {
+            const ang = (i * Math.PI * 2) / 3 - Math.PI / 2;
+            const px = cx + Math.cos(ang) * (r * 1.15);
+            const py = cy + Math.sin(ang) * (r * 1.15);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        } else if (shape === 'star') {
+          const spikes = 5;
+          for (let i = 0; i < spikes * 2; i++) {
+            const rad = i % 2 === 0 ? r * 1.18 : r * 0.56;
+            const ang = (i * Math.PI) / spikes - Math.PI / 2;
+            const px = cx + Math.cos(ang) * rad;
+            const py = cy + Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        } else {
+          drawRoundedRect(cx - r, cy - r, r * 2, r * 2, 8 * layoutScale);
+        }
+      }
+
+      function updateAndDrawFloatingPhotos() {
+        if (floatingPhotos.length === 0) return;
+        const { cx, topY, maxRadius } = getTreeMetrics();
+
+        floatingPhotos.forEach((fp) => {
+          let drawX = 0;
+          let drawY = 0;
+          let drawScale = 1;
+
+          if (photoMotionMode === 'orbit') {
+            fp.orbitAngle += fp.orbitSpeed;
+            const orbitRx = Math.min(width * 0.36, maxRadius * 1.65 + 48 * layoutScale);
+            drawX = cx + Math.cos(fp.orbitAngle) * orbitRx;
+            const depthSin = Math.sin(fp.orbitAngle);
+            drawY = fp.orbitRadiusY + depthSin * (22 * layoutScale);
+            drawScale = 0.86 + (depthSin + 1) * 0.14;
+          } else {
+            fp.fallY += fp.fallSpeed;
+            fp.swayPhase += 0.025;
+            drawX = fp.fallX + Math.sin(fp.swayPhase) * (18 * layoutScale);
+            drawY = fp.fallY;
+            if (drawY > height - 30) {
+              fp.fallY = topY - 60;
+              drawY = fp.fallY;
+            }
+          }
+
+          const r = (fp.size * 0.5) * drawScale;
+          fp.hitRect = { cx: drawX, cy: drawY, r };
+
+          ctx.save();
+          const glow = ctx.createRadialGradient(drawX, drawY, r * 0.4, drawX, drawY, r * 1.45);
+          glow.addColorStop(0, 'rgba(255, 224, 130, 0.35)');
+          glow.addColorStop(1, 'rgba(255, 224, 130, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, r * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          tracePhotoClipPath(fp.shape, drawX, drawY, r);
+          ctx.clip();
+
+          if (fp.img && fp.img.complete && fp.img.naturalWidth > 0) {
+            const iw = fp.img.naturalWidth;
+            const ih = fp.img.naturalHeight;
+            const boxW = r * 2.3;
+            const boxH = r * 2.3;
+            const scale = Math.max(boxW / iw, boxH / ih);
+            const sw = iw * scale;
+            const sh = ih * scale;
+            ctx.drawImage(fp.img, drawX - sw / 2, drawY - sh / 2, sw, sh);
+          } else {
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(drawX - r * 1.2, drawY - r * 1.2, r * 2.4, r * 2.4);
+          }
+
+          ctx.restore();
+
+          ctx.save();
+          tracePhotoClipPath(fp.shape, drawX, drawY, r);
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 2.2 * layoutScale;
+          ctx.stroke();
+          ctx.restore();
+        });
       }
 
       function drawSkyAndMoon(time) {
@@ -1242,7 +2182,7 @@
         ctx.restore();
       }
 
-      function drawGiftBoxes() {
+      function drawGiftBoxes(time) {
         const { cx, baseY } = getTreeMetrics();
         const giftBaseY = baseY + 13 * layoutScale;
 
@@ -1256,17 +2196,18 @@
 
         giftHitboxes = [];
 
-        gifts.forEach(g => {
+        gifts.forEach((g, idx) => {
           const gx = cx + g.dx * layoutScale;
           const gw = g.w * layoutScale;
           const gh = g.h * layoutScale;
-          const gy = giftBaseY + g.dy * layoutScale - gh;
+          const bounce = Math.sin(time * 0.004 + idx) * (1.4 * layoutScale);
+          const gy = giftBaseY + g.dy * layoutScale - gh + bounce;
 
           giftHitboxes.push({ name: g.name, x: gx, y: gy, w: gw, h: gh });
 
           ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
           ctx.beginPath();
-          ctx.ellipse(gx + gw / 2, gy + gh + 2 * layoutScale, gw * 0.56, 5 * layoutScale, 0, 0, Math.PI * 2);
+          ctx.ellipse(gx + gw / 2, giftBaseY + g.dy * layoutScale + 2 * layoutScale, gw * 0.56, 5 * layoutScale, 0, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = g.box;
@@ -1566,9 +2507,10 @@
           drawSantaAndReindeers(time);
           drawSnowGround();
           drawDetailedChristmasTree(time);
-          drawGiftBoxes();
+          drawGiftBoxes(time);
           updatePeople();
           drawPeople(time);
+          updateAndDrawFloatingPhotos();
           updateAndDrawBurstSparks();
           drawTransitionGlow();
           drawSnow();
@@ -1577,8 +2519,11 @@
         requestAnimationFrame(animate);
       }
 
-      resize();
-      requestAnimationFrame(animate);
+      (async function initApp() {
+        savedPhotos = await mergeAllPhotos();
+        resize();
+        requestAnimationFrame(animate);
+      })();
     })();
   </script>
 </body>
