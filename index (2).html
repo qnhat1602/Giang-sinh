@@ -2,10 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Giáng Sinh Lãng Mạn &amp; Quây Quần ✨</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap');
+
+    :root {
+      --app-vh: 1vh;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
     * {
       margin: 0;
@@ -16,10 +22,12 @@
     html, body {
       width: 100%;
       height: 100%;
+      min-height: 100dvh;
       overflow: hidden;
       background: #030712;
       font-family: 'Montserrat', sans-serif;
       color: #fff;
+      overscroll-behavior: none;
       -webkit-tap-highlight-color: rgba(255, 209, 102, 0.25);
     }
 
@@ -27,6 +35,8 @@
     #intro-screen {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: calc(var(--app-vh) * 100);
       z-index: 999;
       background:
         radial-gradient(circle at 50% 28%, rgba(255, 214, 120, 0.13), transparent 48%),
@@ -36,21 +46,21 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 24px;
+      padding: calc(20px + var(--safe-top)) 22px calc(24px + var(--safe-bottom));
       opacity: 1;
       transform: scale(1);
       filter: blur(0px);
       transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.92s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform, filter;
     }
 
     #intro-screen.is-leaving {
       opacity: 0;
-      transform: scale(1.07);
-      filter: blur(6px);
+      transform: scale(1.04);
+      filter: blur(5px);
       pointer-events: none;
     }
 
@@ -60,7 +70,7 @@
 
     .intro-subtitle {
       font-size: clamp(11px, 2.7vw, 13.5px);
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #ffd166;
       margin-bottom: 10px;
@@ -81,7 +91,7 @@
       line-height: 1.7;
       color: #cbd5e1;
       font-weight: 300;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .btn-primary {
@@ -89,43 +99,45 @@
       z-index: 1000;
       background: linear-gradient(135deg, #e63946, #b5179e);
       color: #fff;
-      border: 2px solid rgba(255, 209, 102, 0.6);
-      padding: clamp(14px, 3.5vw, 16px) clamp(28px, 7vw, 40px);
+      border: 2px solid rgba(255, 209, 102, 0.65);
+      padding: 15px 34px;
+      min-height: 48px;
       font-size: clamp(14px, 3.8vw, 16px);
       font-weight: 600;
       border-radius: 999px;
       cursor: pointer;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       box-shadow: 0 0 26px rgba(230, 57, 70, 0.58);
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      transition: transform 0.16s ease;
     }
 
     .btn-primary:active {
       transform: scale(0.96);
     }
 
-    /* --- PHẦN CHÍNH --- */
+    /* --- KHUNG CẢNH CHÍNH ĐỒNG BỘ TỈ LỆ --- */
     #main-scene {
       position: fixed;
       inset: 0;
-      z-index: 1;
       width: 100%;
-      height: 100%;
+      height: calc(var(--app-vh) * 100);
+      z-index: 1;
+      overflow: hidden;
     }
 
     canvas {
       display: block;
       width: 100%;
       height: 100%;
-      touch-action: manipulation;
+      touch-action: none;
     }
 
     .controls-bar {
       position: fixed;
-      top: 10px;
+      top: calc(10px + var(--safe-top));
       right: 10px;
       z-index: 500;
       display: flex;
@@ -133,6 +145,7 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       max-width: calc(100% - 20px);
+      pointer-events: auto;
     }
 
     .ctrl-btn {
@@ -140,18 +153,19 @@
       color: #f8fafc;
       border: 1px solid rgba(255, 209, 102, 0.55);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 8px 12px;
+      min-height: 36px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.18s ease, background 0.25s ease;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
     .ctrl-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .ctrl-btn.active {
@@ -162,17 +176,17 @@
 
     .romantic-overlay {
       position: fixed;
-      top: clamp(54px, 8.5vh, 72px);
+      top: calc(58px + var(--safe-top));
       left: 50%;
-      transform: translate(-50%, 14px) scale(0.97);
+      transform: translate(-50%, 10px) scale(0.98);
       text-align: center;
       z-index: 100;
       pointer-events: none;
       width: min(92vw, 760px);
       opacity: 0;
       transition:
-        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
-        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
       will-change: opacity, transform;
     }
 
@@ -200,7 +214,7 @@
 
     #toast-bubble {
       position: fixed;
-      bottom: 14px;
+      bottom: calc(14px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 600;
@@ -228,15 +242,17 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: calc(var(--app-vh) * 100);
       z-index: 800;
-      background: rgba(2, 6, 17, 0.8);
+      background: rgba(2, 6, 17, 0.82);
       backdrop-filter: blur(7px);
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 18px;
+      padding: calc(16px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
       opacity: 0;
-      transition: opacity 0.32s ease;
+      transition: opacity 0.26s ease;
     }
 
     .modal-backdrop.open {
@@ -255,12 +271,6 @@
       padding: clamp(22px, 5vw, 34px) clamp(18px, 4.5vw, 30px);
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 209, 102, 0.16);
-      transform: scale(0.92) translateY(14px);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .modal-backdrop.open .gift-stage-card {
-      transform: scale(1) translateY(0);
     }
 
     .gift-badge {
@@ -297,6 +307,7 @@
       text-align: left;
       max-height: 46vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       margin-bottom: 20px;
     }
 
@@ -305,7 +316,8 @@
       color: #fff;
       border: 1.5px solid rgba(255, 209, 102, 0.6);
       border-radius: 999px;
-      padding: 10px 24px;
+      padding: 11px 24px;
+      min-height: 42px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -374,6 +386,7 @@
       border: 1px solid rgba(255, 209, 102, 0.45);
       border-radius: 999px;
       padding: 9px 16px;
+      min-height: 40px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
@@ -383,8 +396,9 @@
     /* --- MÀN HÌNH QUẢN LÝ ẢNH & LỜI CHÚC / XUẤT FILE GỬI ĐI --- */
     .manager-card {
       width: min(650px, 95vw);
-      max-height: 88vh;
+      max-height: 86vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: linear-gradient(160deg, #13233e 0%, #060d1b 100%);
       border: 1.5px solid rgba(255, 209, 102, 0.65);
       border-radius: 24px;
@@ -421,13 +435,13 @@
     .gift-edit-item input,
     .gift-edit-item textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(15, 23, 42, 0.92);
       color: #fff;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     .gift-edit-item textarea {
@@ -501,8 +515,8 @@
       color: #fecdd3;
       border: 1px solid rgba(230, 57, 70, 0.5);
       border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 10.5px;
+      padding: 4px 9px;
+      font-size: 11px;
       cursor: pointer;
     }
 
@@ -1223,7 +1237,7 @@
       });
 
       /* =========================================================================
-         5. NHẠC, CHUYỂN CẢNH & TƯƠNG TÁC CẢM ỨNG TRÊN ĐIỆN THOẠI / MÁY TÍNH
+         5. ĐỒNG BỘ TỈ LỆ KHUNG CHÍNH & CẢM ỨNG ĐIỆN THOẠI MƯỢT MÀ
          ========================================================================= */
       function showToast(msg) {
         if (!toastBubble) return;
@@ -1322,6 +1336,7 @@
       }
 
       function openMainScene() {
+        syncViewportMetrics();
         clearTimeout(transitionTimer);
         transitionAlpha = 0.85;
         introScreen.classList.remove('is-hidden');
@@ -1335,7 +1350,7 @@
 
         transitionTimer = setTimeout(() => {
           introScreen.classList.add('is-hidden');
-        }, 880);
+        }, 760);
 
         if (!introOpenedOnce) {
           introOpenedOnce = true;
@@ -1345,6 +1360,7 @@
       }
 
       function reopenIntroScene() {
+        syncViewportMetrics();
         clearTimeout(transitionTimer);
         romanticText.classList.remove('visible');
         introScreen.classList.add('is-leaving');
@@ -1362,12 +1378,12 @@
         let lastFire = 0;
         const run = (e) => {
           const now = Date.now();
-          if (now - lastFire < 260) return;
+          if (now - lastFire < 250) return;
           lastFire = now;
           if (e) e.stopPropagation();
           handler();
         };
-        el.addEventListener('touchstart', run, { passive: true });
+        el.addEventListener('pointerup', run);
         el.addEventListener('click', run);
       }
 
@@ -1405,11 +1421,17 @@
       updateMusicButtons();
       updateMotionButton();
 
-      function resize() {
+      function syncViewportMetrics() {
+        const vv = window.visualViewport;
+        const rawW = vv ? vv.width : window.innerWidth;
+        const rawH = vv ? vv.height : window.innerHeight;
+        width = Math.max(280, Math.round(rawW || document.documentElement.clientWidth || 360));
+        height = Math.max(360, Math.round(rawH || document.documentElement.clientHeight || 640));
+
+        document.documentElement.style.setProperty('--app-vh', `${height * 0.01}px`);
+
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth || document.documentElement.clientWidth || 360;
-        height = window.innerHeight || document.documentElement.clientHeight || 640;
-        isPortrait = height > width * 1.05;
+        isPortrait = height > width * 1.04;
 
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
@@ -1423,8 +1445,11 @@
         initSceneObjects();
       }
 
-      window.addEventListener('resize', resize);
-      window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+      window.addEventListener('resize', syncViewportMetrics);
+      window.addEventListener('orientationchange', () => setTimeout(syncViewportMetrics, 120));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportMetrics);
+      }
 
       function handleCanvasTap(clientX, clientY) {
         if (
@@ -1437,8 +1462,10 @@
         }
 
         const rect = canvas.getBoundingClientRect();
-        const tapX = clientX - rect.left;
-        const tapY = clientY - rect.top;
+        const scaleX = width / Math.max(1, rect.width);
+        const scaleY = height / Math.max(1, rect.height);
+        const tapX = (clientX - rect.left) * scaleX;
+        const tapY = (clientY - rect.top) * scaleY;
 
         /* 1. Nhấn vào khung ảnh đang bay để mở màn hình xem ảnh */
         for (let i = floatingPhotos.length - 1; i >= 0; i--) {
@@ -1446,7 +1473,7 @@
           if (fp.hitRect) {
             const dx = tapX - fp.hitRect.cx;
             const dy = tapY - fp.hitRect.cy;
-            const r = fp.hitRect.r + 12;
+            const r = fp.hitRect.r + 14;
             if (dx * dx + dy * dy <= r * r) {
               openPhotoViewer(fp.photoIndex);
               return;
@@ -1457,7 +1484,7 @@
         /* 2. Nhấn vào hộp quà để chiếu lời chúc tương ứng */
         for (let i = 0; i < giftHitboxes.length; i++) {
           const g = giftHitboxes[i];
-          if (tapX >= g.x - 10 && tapX <= g.x + g.w + 10 && tapY >= g.y - 10 && tapY <= g.y + g.h + 10) {
+          if (tapX >= g.x - 12 && tapX <= g.x + g.w + 12 && tapY >= g.y - 12 && tapY <= g.y + g.h + 12) {
             spawnSparkBurstAt(g.x + g.w / 2, g.y + g.h / 2, 22);
             const giftData = GIRLFRIEND_GIFTS[i % GIRLFRIEND_GIFTS.length];
             openGiftProjection(giftData);
@@ -1470,7 +1497,7 @@
           const p = people[i];
           const dx = tapX - p.x;
           const dy = tapY - (p.y - 22 * p.scale);
-          const hitR = 28 * p.scale;
+          const hitR = 30 * p.scale;
           if (dx * dx + dy * dy <= hitR * hitR) {
             p.emotionIndex = (p.emotionIndex + 1) % EMOTIONS.length;
             p.jumpBoost = 1;
@@ -1481,22 +1508,30 @@
         }
       }
 
+      let pointerDownPos = null;
       let lastCanvasTapTime = 0;
-      function triggerCanvasTapOnce(clientX, clientY) {
+
+      function emitTapIfNotDragged(clientX, clientY) {
         const now = Date.now();
         if (now - lastCanvasTapTime < 220) return;
         lastCanvasTapTime = now;
         handleCanvasTap(clientX, clientY);
       }
 
-      canvas.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches[0]) {
-          triggerCanvasTapOnce(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
+      canvas.addEventListener('pointerdown', (e) => {
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+      });
 
-      canvas.addEventListener('click', (e) => {
-        triggerCanvasTapOnce(e.clientX, e.clientY);
+      canvas.addEventListener('pointerup', (e) => {
+        if (!pointerDownPos) {
+          emitTapIfNotDragged(e.clientX, e.clientY);
+          return;
+        }
+        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        pointerDownPos = null;
+        if (dist <= 14) {
+          emitTapIfNotDragged(e.clientX, e.clientY);
+        }
       });
 
       function getTreeMetrics() {
@@ -2521,7 +2556,7 @@
 
       (async function initApp() {
         savedPhotos = await mergeAllPhotos();
-        resize();
+        syncViewportMetrics();
         requestAnimationFrame(animate);
       })();
     })();
